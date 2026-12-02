@@ -4,6 +4,7 @@
 #include <ws2tcpip.h>
 #include <vector>
 #include <ctime>
+#include <string>
 #pragma comment( lib, "ws2_32.lib" )
 using namespace std;
 
@@ -25,10 +26,17 @@ enum JYANKEN//じゃんけんの結果によってマスを進む長さを変えるもの
 
 struct HAND
 {
-	int result;
+	 int hand;
 
 };
 
+enum MATCH_RESULT
+{
+	WIN,
+	LOSE,
+	DRAW,
+	MATCH_RESULT_MAX
+};
 
 namespace
 {
@@ -93,27 +101,34 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	CIRCLE myCircle = { 0,0,15,GetColor(0,255,255) };
 	srand((unsigned)time(NULL));
 
+	vector<JYANKEN> playerHands;
+
+	JyankenState_ = rand() % 3;
+
 	while (TRUE)
 	{
-		
-
-		int p1 = rand() % 3;
-		int p2 = rand() % 3;
 
 		ClearDrawScreen();
 
-		//グーかチョキかパーの処理を確認
+		
 
 		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
 		////サーバに送信する構造体をネットワークバイトオーダーで作成
-		CIRCLE sendData = myCircle;
+		//CIRCLE sendData = myCircle;
 
-		sendData.centerX = htonl(sendData.centerX);
-		sendData.centerY = htonl(sendData.centerY);
-		sendData.radius = htonl(sendData.radius);
-		sendData.color = htonl(sendData.color);
+		//sendData.centerX = htonl(sendData.centerX);
+		//sendData.centerY = htonl(sendData.centerY);
+		//sendData.radius = htonl(sendData.radius);
+		//sendData.color = htonl(sendData.color);
+
+		HAND sendData;
+		sendData.hand = htonl(JyankenState_);
+
+		int sendRet = send(Sock, (char*)&sendData, sizeof(sendData), 0);
+
+
 
 		/*int sendRet = send(Sock, (char*)&sendData, sizeof(sendData), 0);
 		CIRCLE recvData;
