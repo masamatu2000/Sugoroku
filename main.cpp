@@ -130,6 +130,16 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				TRUE);
 		}
 
+		switch (JyankenState_)
+		{
+		case ROCK:
+			break;
+		case SCISSORS:
+			break;
+		case PAPER:
+			break;
+		}
+
 		//‰~‚Ì•`‰æ
 		DrawCircle(myCircle.centerX, myCircle.centerY, myCircle.radius, myCircle.color, TRUE);
 
