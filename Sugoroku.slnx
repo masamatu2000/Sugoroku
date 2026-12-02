@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Sugoroku.vcxproj" />
+  <Project Path="Sugoroku.vcxproj" Id="a5c0c682-6261-48e4-ab9c-91441f9ea672" />
 </Solution>
