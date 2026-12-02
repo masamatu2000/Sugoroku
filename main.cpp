@@ -2,10 +2,23 @@
 #include "DxLib.h"
 #include <WinSock2.h>
 #include <ws2tcpip.h>
-#include<vector>
+#include <vector>
+#include <ctime>
 #pragma comment( lib, "ws2_32.lib" )
 using namespace std;
 
+
+namespace
+{
+	int JyankenState_;
+}
+enum JYANKEN
+{
+	ROCK,
+	SCISSORS,
+	PAPER,
+	JYANKEN_MAX
+};
 struct CIRCLE
 {
 	int centerX;
@@ -17,7 +30,7 @@ struct CIRCLE
 const int WINDOW_WIDTH = 960;
 const int WINDOW_HEIGHT = 640;
 
-const char* SERVER_IPADDRESS = "192.168.43.113";//相手側や自分のサーバのポイントが入るんじゃないかな
+const char* SERVER_IPADDRESS = "192.168.43.105";//相手側や自分のサーバのポイントが入るんじゃないかな
 const unsigned short SERVER_PORT = 58888;
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
@@ -72,9 +85,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	while (TRUE)
 	{
+		srand((unsigned)time(NULL));
 
+		int p1 = rand() % 3;
+		int p2 = rand() % 3;
 
 		ClearDrawScreen();
+
+		//グーかチョキかパーの処理を確認
 
 		//マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
