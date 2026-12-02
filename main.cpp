@@ -7,18 +7,6 @@
 #pragma comment( lib, "ws2_32.lib" )
 using namespace std;
 
-
-namespace
-{
-	int JyankenState_;
-}
-enum JYANKEN
-{
-	ROCK,
-	SCISSORS,
-	PAPER,
-	JYANKEN_MAX
-};
 struct CIRCLE
 {
 	int centerX;
@@ -27,7 +15,29 @@ struct CIRCLE
 	int color;
 };
 
-const int WINDOW_WIDTH = 960;
+enum JYANKEN//じゃんけんの結果によってマスを進む長さを変えるもの
+{
+	ROCK,
+	SCISSORS,
+	PAPER,
+	JYANKEN_MAX
+};
+
+struct HAND
+{
+	int result;
+
+};
+
+
+namespace
+{
+	int JyankenState_ = -1;
+
+}
+
+
+const int WINDOW_WIDTH = 960; //3つに分けて考えるとしたら…　幅は300で20空けで行きたい
 const int WINDOW_HEIGHT = 640;
 
 const char* SERVER_IPADDRESS = "192.168.43.105";//相手側や自分のサーバのポイントが入るんじゃないかな
@@ -80,12 +90,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	SetBackgroundColor(0, 0, 0);
 	SetDrawScreen(DX_SCREEN_BACK);
 
-	CIRCLE myCircle = { 0,0,5,GetColor(0,255,255) };
-	vector<CIRCLE> circles;
+	CIRCLE myCircle = { 0,0,15,GetColor(0,255,255) };
+	srand((unsigned)time(NULL));
 
 	while (TRUE)
 	{
-		srand((unsigned)time(NULL));
+		
 
 		int p1 = rand() % 3;
 		int p2 = rand() % 3;
@@ -94,10 +104,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		//グーかチョキかパーの処理を確認
 
-		//マウス位置を取得して更新
+		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
-		//サーバに送信する構造体をネットワークバイトオーダーで作成
+		////サーバに送信する構造体をネットワークバイトオーダーで作成
 		CIRCLE sendData = myCircle;
 
 		sendData.centerX = htonl(sendData.centerX);
@@ -105,10 +115,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		sendData.radius = htonl(sendData.radius);
 		sendData.color = htonl(sendData.color);
 
-		int sendRet = send(Sock, (char*)&sendData, sizeof(sendData), 0);
-
+		/*int sendRet = send(Sock, (char*)&sendData, sizeof(sendData), 0);
 		CIRCLE recvData;
-
 		int ret = recv(Sock, (char*)&recvData, sizeof(recvData), 0);
 
 		if (ret == sizeof(recvData))
@@ -119,17 +127,18 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			recvData.color = ntohl(recvData.color);
 
 			circles.push_back(recvData);
-		}
+		}*/
 
-		for (int i = 0;i < circles.size();i++)
+		/*for (int i = 0;i < circles.size();i++)
 		{
 			DrawCircle(circles[i].centerX,
 				circles[i].centerY,
 				circles[i].radius,
 				circles[i].color,
 				TRUE);
-		}
+		}*/
 
+		//勝敗判定に関係するもの
 		switch (JyankenState_)
 		{
 		case ROCK:
