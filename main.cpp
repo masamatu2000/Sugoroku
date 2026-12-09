@@ -25,12 +25,6 @@ enum JYANKEN//じゃんけんの結果によってマスを進む長さを変えるもの
 	JYANKEN_MAX
 };
 
-struct HAND
-{
-	 int hand;
-
-};
-
 enum MATCH_RESULT
 {
 	WIN,
@@ -44,9 +38,8 @@ namespace
 	int JyankenState_ = -1;
 	bool IsSend = false;
 	bool IsRecv = false;
-
+	
 }
-
 
 const int WINDOW_WIDTH = 960; //3つに分けて考えるとしたら…　幅は300で20空けで行きたい
 const int WINDOW_HEIGHT = 640;
@@ -110,27 +103,33 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	JyankenState_ = rand() % 3;
 
-	
-
-
-
 	while (TRUE)
 	{
 		ClearDrawScreen();
 		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
-		char Send[256];
-		//送信処理
-		if (!IsSend)
+		char Send[256] = "グー";
+		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)
 		{
-			int SendRet = send(Sock, (char*)&Send, static_cast<int>(std::strlen(Send)), 0);
-			                  //送る文字列     　                      //送る文字列の大きさ（バイト数）
-			if (SendRet > 0)
+			//押されている
+			//送信処理
+			if (!IsSend)
 			{
-				IsSend = true;
+				int SendRet = send(Sock, (char*)&Send, static_cast<int>(std::stoi(Send)), 0);
+				//送る文字列     　                      //文字列を整数に変えるもの
+				if (SendRet > 0)
+				{
+					IsSend = true;
+				}
 			}
+			
 		}
+		else
+		{
+
+		}
+		
 		//受信処理
 		char Recv[256];
 		if (!IsRecv)
@@ -139,28 +138,35 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 			if (RecvRet > 0)
 			{
-				IsRecv = true;
+				IsRecv = false;
 				IsSend = false;
 			}
 		}
 		
 		
 
+		//最終的には画像で
+		DrawCircle(200, 300, 100, GetColor(0, 0, 255), TRUE);
+		DrawCircle(500, 300, 100, GetColor(0, 0, 255), TRUE);
+		DrawCircle(800, 300, 100, GetColor(0, 0, 255), TRUE);
 
 
 		//勝敗判定に関係するもの
 		switch (JyankenState_)
 		{
 		case ROCK:
+			//3マス進む処理を返す
 			break;
 		case SCISSORS:
+			//6マス進む処理を返す
 			break;
 		case PAPER:
+			//6マス進む処理を返す
 			break;
 		}
 
 		//円の描画
-		DrawCircle(myCircle.centerX, myCircle.centerY, myCircle.radius, myCircle.color, TRUE);
+		//DrawCircle(myCircle.centerX, myCircle.centerY, myCircle.radius, myCircle.color, TRUE);
 
 		ScreenFlip();
 		Sleep(16);
