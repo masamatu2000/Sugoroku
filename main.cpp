@@ -109,6 +109,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
+		//じゃんけんの出した手を送る
 		char Send = rand() % 3;
 		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)
 		{
@@ -117,7 +118,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			if (!IsSend)
 			{
 				int SendRet = send(Sock, (char*)&Send, sizeof(Send), 0);
-				//送る文字列     　                      //文字列を整数に変えるもの
+				
 				if (SendRet > 0)
 				{
 					IsSend = true;
