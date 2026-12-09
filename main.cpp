@@ -109,14 +109,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
-		char Send[256] = "グー";
+		char Send = 0;
 		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)
 		{
 			//押されている
 			//送信処理
 			if (!IsSend)
 			{
-				int SendRet = send(Sock, (char*)&Send, static_cast<int>(std::stoi(Send)), 0);
+				int SendRet = send(Sock, (char*)&Send, sizeof(Send), 0);
 				//送る文字列     　                      //文字列を整数に変えるもの
 				if (SendRet > 0)
 				{
