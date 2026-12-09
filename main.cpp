@@ -128,7 +128,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		}
 		else
 		{
-
+			cout << "Send Failure" << endl;
 		}
 		
 		//ŽóMˆ—
@@ -142,6 +142,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				IsRecv = false;
 				IsSend = false;
 			}
+		}
+		else
+		{
+			cout << "Recv Failure" << endl;
 		}
 		
 		
