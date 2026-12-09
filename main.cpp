@@ -109,7 +109,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
-		char Send = 0;
+		char Send = rand() % 3;
 		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)
 		{
 			//押されている
