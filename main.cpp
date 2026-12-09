@@ -5,6 +5,7 @@
 #include <vector>
 #include <ctime>
 #include <string>
+#include <iostream>
 #pragma comment( lib, "ws2_32.lib" )
 using namespace std;
 
@@ -41,6 +42,8 @@ enum MATCH_RESULT
 namespace
 {
 	int JyankenState_ = -1;
+	bool IsSend = false;
+	bool IsRecv = false;
 
 }
 
@@ -81,9 +84,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	serverSockAddress.sin_port = htons(SERVER_PORT);
 	inet_pton(AF_INET, SERVER_IPADDRESS, &serverSockAddress.sin_addr.s_addr);
 
+	//サーバへの接続
 	if (connect(Sock, (SOCKADDR*)&serverSockAddress, sizeof(serverSockAddress)) == SOCKET_ERROR)
 	{
-
+		int error = WSAGetLastError();
+		cout << "Connect Error:" <<error<< endl;
 	}
 
 	SetWindowText("じゃんけん");
@@ -105,53 +110,43 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	JyankenState_ = rand() % 3;
 
+	
+
+
+
 	while (TRUE)
 	{
-
 		ClearDrawScreen();
-
-		
-
 		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
-		////サーバに送信する構造体をネットワークバイトオーダーで作成
-		//CIRCLE sendData = myCircle;
-
-		//sendData.centerX = htonl(sendData.centerX);
-		//sendData.centerY = htonl(sendData.centerY);
-		//sendData.radius = htonl(sendData.radius);
-		//sendData.color = htonl(sendData.color);
-
-		HAND sendData;
-		sendData.hand = htonl(JyankenState_);
-
-		int sendRet = send(Sock, (char*)&sendData, sizeof(sendData), 0);
-
-
-
-		/*int sendRet = send(Sock, (char*)&sendData, sizeof(sendData), 0);
-		CIRCLE recvData;
-		int ret = recv(Sock, (char*)&recvData, sizeof(recvData), 0);
-
-		if (ret == sizeof(recvData))
+		char Send[256];
+		//送信処理
+		if (!IsSend)
 		{
-			recvData.centerX = ntohl(recvData.centerX);
-			recvData.centerY = ntohl(recvData.centerY);
-			recvData.radius = ntohl(recvData.radius);
-			recvData.color = ntohl(recvData.color);
-
-			circles.push_back(recvData);
-		}*/
-
-		/*for (int i = 0;i < circles.size();i++)
+			int SendRet = send(Sock, (char*)&Send, static_cast<int>(std::strlen(Send)), 0);
+			                  //送る文字列     　                      //送る文字列の大きさ（バイト数）
+			if (SendRet > 0)
+			{
+				IsSend = true;
+			}
+		}
+		//受信処理
+		char Recv[256];
+		if (!IsRecv)
 		{
-			DrawCircle(circles[i].centerX,
-				circles[i].centerY,
-				circles[i].radius,
-				circles[i].color,
-				TRUE);
-		}*/
+			int RecvRet = recv(Sock, (char*)&Recv, sizeof(Recv),0);
+
+			if (RecvRet > 0)
+			{
+				IsRecv = true;
+				IsSend = false;
+			}
+		}
+		
+		
+
+
 
 		//勝敗判定に関係するもの
 		switch (JyankenState_)
