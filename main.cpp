@@ -41,8 +41,13 @@ namespace
 	char tmp = -1;
 	int prevInput = 0;
 
-	
+	struct Size
+	{
+		int sizeW = 0;
+		int sizeH = 0;
+	};
 }
+
 
 const int WINDOW_WIDTH = 960; //3つに分けて考えるとしたら…　幅は300で20空けで行きたい
 const int WINDOW_HEIGHT = 640;
@@ -84,7 +89,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	if (connect(Sock, (SOCKADDR*)&serverSockAddress, sizeof(serverSockAddress)) == SOCKET_ERROR)
 	{
 		int error = WSAGetLastError();
-		cout << "Connect Error:" <<error<< endl;
+		cout << "Connect Error:" << error << endl;
 	}
 
 	SetWindowText("じゃんけん");
@@ -104,6 +109,18 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	vector<JYANKEN> playerHands;
 
+	int RockModel = LoadGraph("Assets\\Guu_Circle.png");
+	int ScissorsModel = LoadGraph("Assets\\Tyoki_Circle.png");
+	int PaperModel = LoadGraph("Assets\\Paa_Circle.png");
+
+	Size RockSize;
+	Size ScissorSize;
+	Size PaperSize;
+
+	GetGraphSize(RockModel, &RockSize.sizeW, &RockSize.sizeH);
+	GetGraphSize(ScissorsModel, &ScissorSize.sizeW, &ScissorSize.sizeH);
+	GetGraphSize(PaperModel, &PaperSize.sizeW, &PaperSize.sizeH);
+
 	/*JyankenState_ = rand() % 3;*/
 
 	while (TRUE)
@@ -119,22 +136,22 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		int triggerInput = currentInput & ~prevInput;
 
-		if (triggerInput  & MOUSE_INPUT_LEFT)
+		if (triggerInput & MOUSE_INPUT_LEFT)
 		{
 			//押されている
 			//送信処理
 			if (!IsSend)
 			{
 				int SendRet = send(Sock, (char*)&Send, sizeof(Send), 0);
-				
+
 				if (SendRet > 0)
 				{
-					
+
 					IsSend = true;
 					tmp = Send;
 				}
 			}
-			
+
 		}
 		else
 		{
@@ -162,12 +179,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				DrawString(400, 50, "それ以外を出しました", GetColor(255, 255, 255), TRUE);
 			}
 		}
-		
+
 		//受信処理
 		char Recv[256];
 		if (!IsRecv)
 		{
-			int RecvRet = recv(Sock, (char*)&Recv, sizeof(Recv),0);
+			int RecvRet = recv(Sock, (char*)&Recv, sizeof(Recv), 0);
 
 			if (RecvRet > 0)
 			{
@@ -179,13 +196,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		{
 			cout << "Recv Failure" << endl;
 		}
-		
-		
+
+
 
 		//最終的には画像で
-		DrawCircle(250, 300, 100, GetColor(0, 0, 255), TRUE);
-		DrawCircle(500, 300, 100, GetColor(0, 0, 255), TRUE);
-		DrawCircle(750, 300, 100, GetColor(0, 0, 255), TRUE);
+		DrawExtendGraph(250, 300, 250 + RockSize.sizeW / 2, 250 + RockSize.sizeH / 2, RockModel, TRUE);
+		DrawExtendGraph(500, 300, 500 + ScissorSize.sizeW / 2, 500 + ScissorSize.sizeH / 2, ScissorsModel, TRUE);
+		DrawExtendGraph(750, 300, 750 + PaperSize.sizeW / 2, 750 + PaperSize.sizeH / 2, PaperModel, TRUE);
 
 		//仮文字配置
 		SetFontSize(24);
