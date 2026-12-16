@@ -39,6 +39,8 @@ namespace
 	bool IsSend = false;
 	bool IsRecv = false;
 	char tmp = -1;
+	int prevInput = 0;
+
 	
 }
 
@@ -110,9 +112,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		////マウス位置を取得して更新
 		GetMousePoint(&myCircle.centerX, &myCircle.centerY);
 
+		int currentInput = GetMouseInput();
+
 		//じゃんけんの出した手を送る
 		char Send = rand() % 3;
-		if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)
+
+		int triggerInput = currentInput & ~prevInput;
+
+		if (triggerInput  & MOUSE_INPUT_LEFT)
 		{
 			//押されている
 			//送信処理
@@ -133,6 +140,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		{
 			cout << "Send Failure" << endl;
 		}
+		prevInput = currentInput;
 
 		if (IsSend)
 		{
