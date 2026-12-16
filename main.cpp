@@ -101,7 +101,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	vector<JYANKEN> playerHands;
 
-	JyankenState_ = rand() % 3;
+	/*JyankenState_ = rand() % 3;*/
 
 	while (TRUE)
 	{
@@ -151,9 +151,16 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		
 
 		//最終的には画像で
-		DrawCircle(200, 300, 100, GetColor(0, 0, 255), TRUE);
+		DrawCircle(250, 300, 100, GetColor(0, 0, 255), TRUE);
 		DrawCircle(500, 300, 100, GetColor(0, 0, 255), TRUE);
-		DrawCircle(800, 300, 100, GetColor(0, 0, 255), TRUE);
+		DrawCircle(750, 300, 100, GetColor(0, 0, 255), TRUE);
+
+		//仮文字配置
+		DrawString(400, 100, "じゃんけん…", GetColor(255, 255, 255), TRUE);
+		DrawString(200, 300, "グー", GetColor(255, 255, 255), TRUE);
+		DrawString(450, 300, "チョキ", GetColor(255, 255, 255), TRUE);
+		DrawString(700, 300, "パー", GetColor(255, 255, 255), TRUE);
+	
 
 
 		//勝敗判定に関係するもの
