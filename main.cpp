@@ -200,9 +200,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 
 		//最終的には画像で
-		DrawExtendGraph(250, 300, 250 + RockSize.sizeW / 2, 250 + RockSize.sizeH / 2, RockModel, TRUE);
-		DrawExtendGraph(500, 300, 500 + ScissorSize.sizeW / 2, 500 + ScissorSize.sizeH / 2, ScissorsModel, TRUE);
-		DrawExtendGraph(750, 300, 750 + PaperSize.sizeW / 2, 750 + PaperSize.sizeH / 2, PaperModel, TRUE);
+		DrawExtendGraph(50, 300, 50 + RockSize.sizeW / 2, 300 + RockSize.sizeH / 2, RockModel, TRUE);
+		DrawExtendGraph(350, 300, 350 + ScissorSize.sizeW / 2, 300 + ScissorSize.sizeH / 2, ScissorsModel, TRUE);
+		DrawExtendGraph(650, 300, 650 + PaperSize.sizeW / 4, 300 + PaperSize.sizeH / 4, PaperModel, TRUE);
 
 		//仮文字配置
 		SetFontSize(24);
