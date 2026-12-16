@@ -38,6 +38,7 @@ namespace
 	int JyankenState_ = -1;
 	bool IsSend = false;
 	bool IsRecv = false;
+	char tmp = -1;
 	
 }
 
@@ -121,7 +122,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				
 				if (SendRet > 0)
 				{
+					
 					IsSend = true;
+					tmp = Send;
 				}
 			}
 			
@@ -129,6 +132,27 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		else
 		{
 			cout << "Send Failure" << endl;
+		}
+
+		if (IsSend)
+		{
+			if (tmp == 0)
+			{
+				DrawString(400, 50, "グー", GetColor(255, 255, 255), TRUE);
+
+			}
+			else if (tmp == 1)
+			{
+				DrawString(400, 50, "チョキ", GetColor(255, 255, 255), TRUE);
+			}
+			else if (tmp == 2)
+			{
+				DrawString(400, 50, "パー", GetColor(255, 255, 255), TRUE);
+			}
+			else
+			{
+				DrawString(400, 50, "それ以外を出しました", GetColor(255, 255, 255), TRUE);
+			}
 		}
 		
 		//受信処理
@@ -161,27 +185,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		DrawString(200, 300, "グー", GetColor(255, 255, 255), TRUE);
 		DrawString(450, 300, "チョキ", GetColor(255, 255, 255), TRUE);
 		DrawString(700, 300, "パー", GetColor(255, 255, 255), TRUE);
-
-		if (Send == 0)
-		{
-			cout << "グー" << endl;
-
-		}
-		else if (Send == 1)
-		{
-			cout << "チョキ" << endl;
-		}
-		else if (Send == 2)
-		{
-			cout << "パー" << endl;
-		}
-		else
-		{
-			cout << "それ以外を出しました" << endl;
-		}
-
-		SetFontSize(16);
-	
 
 
 		//勝敗判定に関係するもの
