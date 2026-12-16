@@ -156,10 +156,31 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		DrawCircle(750, 300, 100, GetColor(0, 0, 255), TRUE);
 
 		//仮文字配置
+		SetFontSize(24);
 		DrawString(400, 100, "じゃんけん…", GetColor(255, 255, 255), TRUE);
 		DrawString(200, 300, "グー", GetColor(255, 255, 255), TRUE);
 		DrawString(450, 300, "チョキ", GetColor(255, 255, 255), TRUE);
 		DrawString(700, 300, "パー", GetColor(255, 255, 255), TRUE);
+
+		if (Send == 0)
+		{
+			cout << "グー" << endl;
+
+		}
+		else if (Send == 1)
+		{
+			cout << "チョキ" << endl;
+		}
+		else if (Send == 2)
+		{
+			cout << "パー" << endl;
+		}
+		else
+		{
+			cout << "それ以外を出しました" << endl;
+		}
+
+		SetFontSize(16);
 	
 
 
